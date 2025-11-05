@@ -1,0 +1,470 @@
+/* --- VARIABLES DE COULEUR (Charte YAS) --- */
+:root {
+    --yas-blue-dark: #0A2351; /* Bleu très foncé de l'arrière-plan */
+    --yas-blue-medium: #1C4197; /* Bleu moyen pour les formes ou accents */
+    --yas-yellow: #FFD700; /* Jaune vif du logo Yas/Mixx */
+    --text-color: #4A5568; /* Gris pour le corps du texte */
+}
+
+/* --- Style général --- */
+body {
+    font-family: 'Inter', sans-serif; /* Utilise Inter ou une police sans-serif de secours */
+    margin: 0;
+    padding: 0;
+    background-color: #F8F9FA; /* Fond de la page très clair */
+    color: #1A202C;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* --- Barre de Navigation --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--yas-blue-dark);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-name {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--yas-yellow); 
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #FFFFFF; 
+    font-weight: 500;
+    font-size: 0.95em;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--yas-yellow); 
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--yas-yellow); 
+}
+
+/* --- Section Hero (Introduction avec la photo) --- */
+#hero {
+    background: linear-gradient(135deg, var(--yas-blue-dark) 0%, var(--yas-blue-medium) 100%);
+    padding: 80px 5% 100px 5%;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.hero-content {
+    flex: 2; /* Donne plus d'espace au texte */
+}
+
+.hero-title {
+    font-size: 3em;
+    font-weight: 800;
+    color: #FFFFFF; 
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2em;
+    color: #E2E8F0; 
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 14px 40px;
+    background-color: var(--yas-yellow); 
+    color: var(--yas-blue-dark); 
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 700;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4); 
+}
+
+.hero-button:hover {
+    background-color: #e6c500; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.5); 
+}
+
+/* --- Style de la Photo de Profil dans l'entête --- */
+.hero-photo-container {
+    flex: 1; 
+    text-align: center;
+    min-width: 250px;
+    max-width: 350px; 
+    margin-left: 3rem;
+}
+
+.hero-photo-circle {
+    width: 100%;
+    height: 350px; 
+    max-width: 350px;
+    object-fit: cover;
+    border-radius: 50%; /* Image en cercle */
+    border: 6px solid var(--yas-yellow); /* Bordure en Jaune Vif */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); /* Ombre professionnelle */
+    transition: transform 0.3s ease-in-out;
+}
+
+.hero-photo-circle:hover {
+    transform: scale(1.05); /* Effet d'agrandissement au survol */
+}
+
+/* --- Mise en page des sections internes (Cartes) --- */
+main {
+    padding: 40px 0;
+}
+
+main > section {
+    max-width: 1100px;
+    margin: 0 auto 60px auto;
+    padding: 30px 40px; 
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+    border-left: 5px solid var(--yas-yellow); /* Barre latérale jaune */
+}
+
+h2 {
+    color: var(--yas-blue-dark);
+    font-size: 2.2em;
+    font-weight: 800;
+    padding-bottom: 0;
+    margin-top: 20px; 
+    margin-bottom: 30px;
+}
+
+h3 {
+    color: var(--yas-blue-dark);
+    font-weight: 700;
+}
+
+p {
+    color: var(--text-color);
+    line-height: 1.8;
+}
+
+/* --- Compétences --- */
+.columns {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.columns ul {
+    flex: 1;
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.columns ul li {
+    padding: 12px 0 12px 30px;
+    position: relative;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.columns ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--yas-yellow); 
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* --- Galerie de Projets Graphiques --- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 250px; 
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease-in-out;
+    border: 3px solid transparent; 
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); 
+    border-color: var(--yas-yellow); /* Bordure Jaune vif au survol */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05); 
+}
+
+/* --- Vidéos et Projets Réalisés --- */
+.projet-video {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    padding: 30px;
+    background: #F4F8FF; /* Fond légèrement bleuté */
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(10, 35, 81, 0.05); 
+    border-left: 4px solid var(--yas-yellow); 
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #000;
+}
+
+section ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+section ul li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+section ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--yas-yellow); 
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+section ul li a {
+    color: var(--yas-yellow); 
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+section ul li a:hover {
+    color: #e6c500; 
+    text-decoration: underline;
+}
+
+/* --- Section Contact --- */
+section#contact ul li::before {
+    content: '★'; /* Remplacement par une étoile jaune pour les liens sociaux */
+    font-size: 1em;
+}
+
+section#contact ul li a {
+    color: var(--yas-blue-medium); /* Liens sociaux en Bleu moyen */
+}
+
+section#contact ul li a:hover {
+    color: var(--yas-yellow); /* Jaune au survol */
+}
+
+/* Bouton Télécharger CV */
+.download-cv {
+    display: inline-block;
+    margin: 30px 0 40px 0;
+    padding: 14px 40px;
+    background-color: var(--yas-blue-dark); 
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(10, 35, 81, 0.4); 
+}
+
+.download-cv:hover {
+    background-color: var(--yas-blue-medium); 
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(10, 35, 81, 0.5); 
+}
+
+/* --- Formulaire --- */
+form {
+    margin-top: 30px;
+    background: #F4F8FF; 
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #D1E5FF;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 10px;
+    border: 2px solid #B8D9FF;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: inherit;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--yas-yellow); 
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2); 
+}
+
+form button {
+    margin-top: 20px;
+    background-color: var(--yas-yellow); 
+    color: var(--yas-blue-dark); 
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.05em;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3); 
+}
+
+form button:hover {
+    background-color: #e6c500; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.5); 
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--yas-blue-dark); 
+    color: #FFFFFF;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 5px 0;
+    color: #FFFFFF;
+}
+
+/* --- Media Queries (Responsive) --- */
+@media (max-width: 900px) {
+    /* Navigation */
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1rem;
+        gap: 40px;
+    }
+    
+    .hero-photo-container {
+        order: -1; /* Place la photo au-dessus du texte sur mobile */
+        margin: 0 auto;
+        max-width: 200px; 
+        min-width: 150px;
+    }
+    
+    .hero-photo-circle {
+        height: 200px; 
+        border-width: 4px;
+    }
+    
+    .hero-title {
+        font-size: 2em;
+    }
+
+    /* Sections Générales */
+    main > section {
+        padding: 30px 20px;
+    }
+    
+    .columns {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(100%, 1fr)); /* Une seule colonne sur mobile */
+    }
+    
+    .gallery-item {
+        height: 300px;
+    }
+}
